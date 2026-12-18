@@ -9,10 +9,10 @@ _core:
   default_config_hash: mII4acOv33s-j8PINywrCag4OITbeJGxdPO373dnHHw
 id: education
 label: Обучение
-category: Demographic
+category: Демографический
 likert: false
 options: |
-  High School: High School
-  Associate Degree: Associate Degree
-  Graduate or Professional Degree: Graduate or Professional Degree
-  Some College: Some College
+  High School: Средняя школа
+  Associate Degree: Ассоциированная степень
+  Graduate or Professional Degree: Степень магистра или профессиональная степень
+  Some College: Незаконченное высшее образование

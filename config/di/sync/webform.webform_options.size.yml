@@ -12,8 +12,8 @@ label: Размер
 category: Общий
 likert: false
 options: |
-  Extra Small: Extra Small
-  Small: Small
-  Medium: Medium
-  Large: Large
-  Extra Large: Extra Large
+  Extra Small: Очень маленький
+  Small: Маленький
+  Medium: Средний
+  Large: Большой
+  Extra Large: Очень большой

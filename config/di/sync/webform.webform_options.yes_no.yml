@@ -12,5 +12,5 @@ label: Да/Нет
 category: Общий
 likert: false
 options: |
-  Yes: Yes
-  No: No
+  Yes: Да
+  No: Нет

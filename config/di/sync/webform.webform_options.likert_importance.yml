@@ -8,12 +8,12 @@ dependencies:
 _core:
   default_config_hash: Hbc8n5HtVZVs5fSBSpSbuY07CVvqkKP76csvRHN9pK8
 id: likert_importance
-label: 'Likert: Importance'
-category: Likert
+label: 'Шкала Лайкерта: важность'
+category: 'Шкала Лайкерта'
 likert: true
 options: |
-  1: Not at all Important
-  2: Somewhat Important
-  3: Neutral
-  4: Important
-  5: Very Important
+  1: Совсем не важно
+  2: Не очень важно
+  3: Нейтрально
+  4: Важно
+  5: Очень важно

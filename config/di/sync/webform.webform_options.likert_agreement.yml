@@ -8,12 +8,12 @@ dependencies:
 _core:
   default_config_hash: nPp-CfMKrP0yDMtyO0wQRwawEqaJVAPzQapinXmDgyU
 id: likert_agreement
-label: 'Likert: Agreement'
-category: Likert
+label: 'Шкала Лайкерта: согласие'
+category: 'Шкала Лайкерта'
 likert: true
 options: |
-  1: Strongly Disagree
-  2: Disagree
-  3: Neutral
-  4: Agree
-  5: Strongly Agree
+  1: Совершенно не согласен
+  2: Не согласен
+  3: Нейтрально
+  4: Согласен
+  5: Полностью согласен

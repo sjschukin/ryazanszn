@@ -9,11 +9,11 @@ _core:
   default_config_hash: 4J2RPG4JmsD4Fm1NlIQY0JHkrJ08UUl0qTF0_EjUxvw
 id: relationship
 label: Связь
-category: Demographic
+category: Демографический
 likert: false
 options: |
-  Parent: Parent
-  'Significant Other': 'Significant Other'
-  Sibling: Sibling
-  Child: Child
-  Friend: Friend
+  Parent: Родитель
+  'Significant Other': 'Партнёр'
+  Sibling: Брат или сестра
+  Child: Ребёнок
+  Friend: Друг

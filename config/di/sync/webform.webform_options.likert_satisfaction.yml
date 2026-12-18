@@ -8,12 +8,12 @@ dependencies:
 _core:
   default_config_hash: AKE2SNwCpl6Mu_cmbq9ZM2_cXxCikCVj1vcPE9oHWTs
 id: likert_satisfaction
-label: 'Likert: Satisfaction'
-category: Likert
+label: 'Шкала Лайкерта: удовлетворённость'
+category: 'Шкала Лайкерта'
 likert: true
 options: |
-  1: Very Unsatisfied
-  2: Unsatisfied
-  3: Neutral
-  4: Satisfied
-  5: Very Satisfied
+  1: Совершенно не удовлетворён
+  2: Не удовлетворён
+  3: Нейтрально
+  4: Удовлетворён
+  5: Полностью удовлетворён

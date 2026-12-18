@@ -8,35 +8,35 @@ dependencies:
 _core:
   default_config_hash: yxhG0JmQs2HT-Ro6ZeDQboDc9ZWR4GglflTtyoqxK4A
 id: gender
-label: Gender
-category: Demographic
+label: Пол
+category: Демографический
 likert: false
 options: |
-  Man: Man
-  Woman: Woman
-  Non-binary: Non-binary
-  Agender/Genderless: Agender/Genderless
-  Androgyne/Androgynous: Androgyne/Androgynous
-  Aporagender: Aporagender
-  Bigender: Bigender
-  Demi-agender: Demi-agender
-  Demi-boy: Demi-boy
-  Demi-fluid: Demi-fluid
-  Demi-girl: Demi-girl
-  Demi-gender: Demi-gender
-  Demi-non-binary: Demi-non-binary
-  Genderqueer: Genderqueer
-  Genderflux: Genderflux
-  Genderfluid: Genderfluid
-  Gender-indifferent: Gender-indifferent
-  Gender-neutral: Gender-neutral
-  Graygender: Graygender
-  Intergender: Intergender
-  Maverique: Maverique
-  Maxigender: Maxigender
-  Multigender/Polygender: Multigender/Polygender
-  Neutrois: Neutrois
-  Pangender/Omnigender: Pangender/Omnigender
-  Trigender: Trigender
-  Two-spirit: Two-spirit
-  'Prefer Not to Answer': 'Prefer Not to Answer'
+  Man: Мужчина
+  Woman: Женщина
+  Non-binary: Небинарный
+  Agender/Genderless: Агендер/Без гендера
+  Androgyne/Androgynous: Андрогин/Андрогинный
+  Aporagender: Апорагендер
+  Bigender: Бигендер
+  Demi-agender: Деми-агендер
+  Demi-boy: Деми-бой
+  Demi-fluid: Деми-флюид
+  Demi-girl: Деми-гёрл
+  Demi-gender: Деми-гендер
+  Demi-non-binary: Деми-небинарный
+  Genderqueer: Гендерквир
+  Genderflux: Гендерфлюкс
+  Genderfluid: Гендерфлюид
+  Gender-indifferent: Гендерно-безразличный
+  Gender-neutral: Гендерно-нейтральный
+  Graygender: Серый гендер
+  Intergender: Интергендер
+  Maverique: Маверик
+  Maxigender: Максигендер
+  Multigender/Polygender: Мультигендер/Полигендер
+  Neutrois: Нейтройс
+  Pangender/Omnigender: Пангендер/Омнигендер
+  Trigender: Тригендер
+  Two-spirit: Двухдушный
+  'Prefer Not to Answer': 'Предпочитаю не отвечать'

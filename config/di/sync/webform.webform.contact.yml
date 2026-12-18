@@ -14,40 +14,34 @@ uid: null
 template: false
 archive: false
 id: contact
-title: 'Обратная связь'
-description: '<p>Форма обратной связи</p>'
+title: Контакт
+description: 'Основная веб-форма для связи по электронной почте.'
 categories: {  }
-elements: |-
+elements: |
   name:
+    '#title': 'Ваше имя'
     '#type': textfield
-    '#title': 'Фамилия, Имя'
     '#required': true
-    '#required_error': 'Поле обязательно для заполнения'
     '#default_value': '[current-user:display-name]'
-  phone_number:
-    '#type': textfield
-    '#title': Телефон
-    '#required': true
-    '#required_error': 'Поле обязательно для заполнения'
   email:
+    '#title': 'Ваш e-mail'
     '#type': email
-    '#title': 'Адрес электронной почты'
+    '#required': true
     '#default_value': '[current-user:mail]'
+  subject:
+    '#title': Тема
+    '#type': textfield
+    '#required': true
+    '#test': 'Тестирование контактной веб-формы с сайта [site:name]'
   message:
-    '#type': textarea
     '#title': Сообщение
+    '#type': textarea
     '#required': true
-    '#required_error': 'Поле обязательно для заполнения'
-    '#test': 'Please ignore this email.'
-  agreement:
-    '#type': checkbox
-    '#title': 'Согласие на обработку персональных данных'
-    '#description': '<p>В соответствии со ст. 9 <a href="https://docs.cntd.ru/document/901990046" target="_blank">Федерального закона от 27.07.2006г. №152-ФЗ «О защите персональных данных»</a> даю согласие на обработку своих персональных данных</p>'
-    '#required': true
-    '#required_error': 'Отметьте это поле, если хотите продолжить'
+    '#test': 'Пожалуйста, игнорируйте это письмо.'
   actions:
     '#type': webform_actions
-    '#title': 'Submit button(s)'
+    '#title': 'Кнопка(и) отправки'
+    '#submit__label': 'Отправить сообщение'
 css: ''
 javascript: ''
 settings:
@@ -155,7 +149,7 @@ settings:
   confirmation_type: url_message
   confirmation_url: '<front>'
   confirmation_title: ''
-  confirmation_message: '<p>Спасибо. Ваше сообщение отправлено.</p>'
+  confirmation_message: 'Ваше сообщение отправлено.'
   confirmation_attributes: {  }
   confirmation_back: true
   confirmation_back_label: ''
@@ -254,12 +248,12 @@ handlers:
       from_mail: _default
       from_options: {  }
       from_name: '[webform_submission:values:name:raw]'
-      reply_to: ''
+      reply_to: '[site:mail]'
       return_path: ''
       sender_mail: ''
       sender_name: ''
-      subject: _default
-      body: '<p>Отправлено [webform_submission:created]</p><p>Отправитель: [webform_submission:values:name:raw]</p><p>Отправленная информация:</p><p>[webform_submission:values]</p>'
+      subject: '[webform_submission:values:subject:raw]'
+      body: '[webform_submission:values:message:value]'
       excluded_elements: {  }
       ignore_access: false
       exclude_empty: true
@@ -269,6 +263,7 @@ handlers:
       attachments: false
       twig: false
       theme_name: ''
+      langcode: ''
       parameters: {  }
       debug: false
 variants: {  }

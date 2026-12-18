@@ -14,11 +14,11 @@ settings:
   default_reset_button_label: Сбросить
   default_delete_button_label: Удалить
   default_form_submit_once: false
-  default_form_open_message: 'This form has not yet been opened to submissions.'
+  default_form_open_message: 'Эта форма ещё не открыта для отправки.'
   default_form_close_message: 'Извините... Эта форма закрыта для новых отправлений.'
-  default_form_exception_message: 'Unable to display this webform. Please contact the site administrator.'
-  default_form_confidential_message: 'This form is confidential. You must <a href="[site:login-url]/logout?destination=[current-page:url:relative]">Log out</a> to submit it.'
-  default_form_access_denied_message: 'Please log in to access this form.'
+  default_form_exception_message: 'Невозможно отобразить эту веб-форму. Обратитесь к администратору сайта.'
+  default_form_confidential_message: 'Эта форма конфиденциальна. Чтобы отправить её, необходимо <a href="[site:login-url]/logout?destination=[current-page:url:relative]">выйти из системы</a>.'
+  default_form_access_denied_message: 'Войдите в систему, чтобы получить доступ к этой форме.'
   default_form_disable_remote_addr: false
   default_form_novalidate: false
   default_form_disable_inline_errors: false
@@ -29,10 +29,11 @@ settings:
   default_form_submit_back: false
   default_form_details_toggle: true
   default_form_file_limit: ''
+  default_form_file_limit_message: 'Квота закачки файлов этой формы (%quota) превышена. Пожалуйста, удалите часть файлов.'
   default_wizard_prev_button_label: '< Предыдущая страница'
-  default_wizard_next_button_label: 'Next >'
+  default_wizard_next_button_label: 'Далее >'
   default_wizard_start_label: Начало
-  default_wizard_confirmation_label: Завершён
+  default_wizard_confirmation_label: Завершение
   default_wizard_toggle_show_label: 'Показать все'
   default_wizard_toggle_hide_label: 'Спрятать все'
   default_preview_next_button_label: Предпросмотр
@@ -41,10 +42,10 @@ settings:
   default_preview_title: '[webform:title]: Просмотр'
   default_preview_message: 'Пожалуйста, просмотрите ваше отправление, оно не будет завершено, пока вы не нажмёте кнопку "Отправить"!'
   default_draft_button_label: 'Сохранить черновик'
-  default_draft_saved_message: 'Submission saved. You may return to this form later and it will restore the current values.'
-  default_draft_loaded_message: 'A partially-completed form was found. Please complete the remaining portions.'
-  default_draft_pending_single_message: 'You have a pending draft for this webform. <a href="#">Load your pending draft</a>.'
-  default_draft_pending_multiple_message: 'You have pending drafts for this webform. <a href="#">View your pending drafts</a>.'
+  default_draft_saved_message: 'Отправление сохранено. Вы можете вернуться к этой форме позже, и она восстановит текущие значения.'
+  default_draft_loaded_message: 'Была найдена частично завершённая форма. Пожалуйста, заполните оставшиеся части.'
+  default_draft_pending_single_message: 'У вас есть ожидающий черновик для этой веб-формы. <a href="#">Загрузить ожидающий черновик</a>.'
+  default_draft_pending_multiple_message: 'У вас есть ожидающие черновики для этой веб-формы. <a href="#">Просмотреть ожидающие черновики</a>.'
   default_confirmation_message: 'Заполнена новая форма [webform:title].'
   default_confirmation_back_label: 'Вернуться к форме'
   default_confirmation_noindex: true
@@ -66,12 +67,12 @@ settings:
       - entity.node.webform.user.drafts
       - entity.node.webform.user.submissions
   default_results_customize: false
-  default_submission_access_denied_message: 'Please log in to access this submission.'
-  default_submission_exception_message: 'Unable to process this submission. Please contact the site administrator.'
-  default_submission_locked_message: 'This submission has been locked.'
-  default_previous_submission_message: 'You have already submitted this webform. <a href="#">View your previous submission</a>.'
-  default_previous_submissions_message: 'You have already submitted this webform. <a href="#">View your previous submissions</a>.'
-  default_autofill_message: 'This submission has been autofilled with your previous submission.'
+  default_submission_access_denied_message: 'Войдите в систему, чтобы получить доступ к этой отправке.'
+  default_submission_exception_message: 'Не удалось обработать это отправление. Пожалуйста, обратитесь к администратору сайта.'
+  default_submission_locked_message: 'Это отправление было заблокировано.'
+  default_previous_submission_message: 'Вы уже отправляли эту веб-форму. <a href="#">Просмотреть предыдущее отправление</a>.'
+  default_previous_submissions_message: 'Вы уже отправляли эту веб-форму. <a href="#">Просмотреть предыдущие отправления</a>.'
+  default_autofill_message: 'Это отправление было автоматически заполнено вашим предыдущим отправлением.'
   form_classes: |
     container-inline clearfix
     form--inline clearfix
@@ -126,7 +127,7 @@ form:
   filter_state: ''
 element:
   machine_name_pattern: a-z0-9_
-  empty_message: '{Empty}'
+  empty_message: '{Пусто}'
   allowed_tags: admin
   wrapper_classes: |
     container-inline clearfix
@@ -168,7 +169,7 @@ html_editor:
 file:
   file_public: false
   file_private_redirect: true
-  file_private_redirect_message: 'Please log in to access the uploaded file.'
+  file_private_redirect_message: 'Войдите в систему, чтобы получить доступ к загруженному файлу.'
   default_max_filesize: ''
   default_managed_file_extensions: 'gif jpg jpeg png bmp eps tif pict psd txt rtf html odf pdf doc docx ppt pptx xls xlsx xml avi mov mp3 mp4 ogg wav bz2 dmg gz jar rar sit svg tar zip'
   default_image_file_extensions: 'gif jpg jpeg png'
@@ -321,7 +322,6 @@ libraries:
 requirements:
   cdn: true
   clientside_validation: true
-  bootstrap: true
   spam: true
 third_party_settings:
   captcha:

@@ -401,7 +401,7 @@ display:
           admin_label: ''
           plugin_id: text_custom
           empty: true
-          content: 'No submissions available.'
+          content: 'Недоступных материалов.'
           tokenize: false
       sorts: {  }
       arguments:
@@ -620,7 +620,7 @@ display:
           admin_label: ''
           entity_type: webform_submission
           plugin_id: webform_submission_bulk_form
-          label: 'Webform submission operations bulk form'
+          label: 'Массовая форма операций с отправлениями веб-формы'
           exclude: false
           alter:
             alter_text: false
@@ -1556,7 +1556,7 @@ display:
           admin_label: ''
           entity_type: webform_submission
           plugin_id: webform_submission_bulk_form
-          label: 'Webform submission operations bulk form'
+          label: 'Массовая форма операций с отправлениями веб-формы'
           exclude: false
           alter:
             alter_text: false

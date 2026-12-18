@@ -9,11 +9,11 @@ _core:
   default_config_hash: PEUoedWrfYEX7oZ8CcOukfBTVxar1cPSROX8534esuU
 id: titles
 label: Названия
-category: Demographic
+category: Демографический
 likert: false
 options: |
-  Miss: Miss
-  Ms: Ms
-  Mr: Mr
-  Mrs: Mrs
-  Dr: Dr
+  Miss: Мисс
+  Ms: Мс
+  Mr: Мистер
+  Mrs: Миссис
+  Dr: Доктор
