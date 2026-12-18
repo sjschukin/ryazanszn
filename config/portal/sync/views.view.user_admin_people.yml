@@ -467,8 +467,8 @@ display:
           total_pages: 0
           id: 0
           tags:
-            next: 'Следующий ›'
-            previous: '‹ Предыдущий'
+            next: 'Следующая ›'
+            previous: '‹ Предыдущая'
             first: '« Первая'
             last: 'Последняя »'
           expose:

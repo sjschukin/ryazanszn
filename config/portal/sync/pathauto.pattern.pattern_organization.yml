@@ -2,6 +2,8 @@ uuid: ea69164c-7b54-4a39-93f5-01ea6652c222
 langcode: ru
 status: true
 dependencies:
+  config:
+    - node.type.organization
   module:
     - node
 id: pattern_organization
@@ -12,7 +14,6 @@ selection_criteria:
   a4773f32-55d3-45de-b013-361addfc0754:
     id: 'entity_bundle:node'
     negate: false
-    uuid: a4773f32-55d3-45de-b013-361addfc0754
     context_mapping:
       node: node
     bundles:

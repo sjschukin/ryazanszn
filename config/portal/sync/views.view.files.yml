@@ -475,8 +475,8 @@ display:
           total_pages: 0
           id: 0
           tags:
-            next: 'Следующий ›'
-            previous: '‹ Предыдущий'
+            next: 'Следующая ›'
+            previous: '‹ Предыдущая'
           expose:
             items_per_page: false
             items_per_page_label: 'Элементов на страницу'
@@ -1015,8 +1015,8 @@ display:
           total_pages: 0
           id: 0
           tags:
-            next: 'Следующий ›'
-            previous: '‹ Предыдущий'
+            next: 'Следующая ›'
+            previous: '‹ Предыдущая'
           expose:
             items_per_page: false
             items_per_page_label: 'Элементов на страницу'
