@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "f462ad8f7f84da777a5a7829c696cd9b",
+    "content-hash": "59431894db97fd3351d0d9180fcd3cb4",
     "packages": [
         {
             "name": "asm89/stack-cors",
@@ -3803,58 +3803,6 @@
                 "source": "https://git.drupalcode.org/project/token_filter"
             },
             "published-time": "2024-06-23T23:03:10+00:00"
-        },
-        {
-            "name": "drupal/transliterate_filenames",
-            "version": "2.0.2",
-            "source": {
-                "type": "git",
-                "url": "https://git.drupalcode.org/project/transliterate_filenames.git",
-                "reference": "2.0.2"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://ftp.drupal.org/files/projects/transliterate_filenames-2.0.2.zip",
-                "reference": "2.0.2",
-                "shasum": "204bcd65f79eeb6c4a43b3c63d0bbd325edfb127"
-            },
-            "require": {
-                "drupal/core": "^9.3 || ^10"
-            },
-            "type": "drupal-module",
-            "extra": {
-                "drupal": {
-                    "version": "2.0.2",
-                    "datestamp": "1698338671",
-                    "security-coverage": {
-                        "status": "covered",
-                        "message": "Covered by Drupal's security advisory policy"
-                    }
-                }
-            },
-            "notification-url": "https://packages.drupal.org/8/downloads",
-            "license": [
-                "GPL-2.0-or-later"
-            ],
-            "authors": [
-                {
-                    "name": "Alexander Dubovskoy",
-                    "homepage": "https://www.drupal.org/u/adubovskoy",
-                    "role": "Maintainer"
-                },
-                {
-                    "name": "Andrei Ivnitskii",
-                    "homepage": "https://www.drupal.org/u/ivnish",
-                    "role": "Maintainer"
-                }
-            ],
-            "description": "Transliteration for all uploading files (includes fields and ckeditor inline upload)",
-            "homepage": "https://www.drupal.org/project/transliterate_filenames",
-            "support": {
-                "source": "https://git.drupalcode.org/project/transliterate_filenames",
-                "issues": "https://www.drupal.org/project/issues/transliterate_filenames"
-            },
-            "published-time": "2023-10-26T16:43:46+00:00"
         },
         {
             "name": "drupal/views_bootstrap",
