@@ -1,6 +1,6 @@
-core_version_requirement: ^9 || ^10
+core_version_requirement: ^10.5 || ^11
 type: theme
-version: '0.5.3-dev'
+version: '0.6.0'
 base theme: bootstrap
 
 name: 'BlondyTan2'
@@ -24,4 +24,5 @@ regions:
   footer_right: 'Footer right'
 
 libraries:
+  - 'blondytan2/bootstrap'
   - 'blondytan2/global-styling'
