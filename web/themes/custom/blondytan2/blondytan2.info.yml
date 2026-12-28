@@ -1,6 +1,6 @@
 core_version_requirement: ^10.5 || ^11
 type: theme
-version: '0.6.0'
+version: '0.7.0'
 base theme: bootstrap
 
 name: 'BlondyTan2'
