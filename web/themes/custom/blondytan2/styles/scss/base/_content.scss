@@ -173,6 +173,40 @@
   }
 }
 
+/* Фотоальбомы: тайлы node--photoalbum (col-xs-6 col-sm-6 col-md-4)
+   рендерятся без обёрток (views-view-unformatted--photoalbums) прямо в .row.
+   Flexbox даёт ровные ряды при разной высоте подписей и сохраняет адаптив:
+   md — 3 в ряд, sm/xs — 2 в ряд. */
+.view-photoalbums .view-content.row {
+  display: flex;
+  flex-wrap: wrap;
+
+  .photoalbum {
+    &.teaser {
+      float: none;
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 20px;
+
+      figure {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+
+        a {
+          flex: 1;
+          display: flex;
+          flex-direction: column;
+
+          figcaption {
+            margin-top: auto;
+          }
+        }
+      }
+    }
+  }
+}
+
 /******* documents *******/
 .document {
   h4 {

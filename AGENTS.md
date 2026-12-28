@@ -81,6 +81,7 @@
 - Blind-версия: JS в `js/global.js` (тело `css-blind`, cookie `blindVersion`), CSS в `styles/scss/blind/_content.scss`, разметка панели в `templates/html.html.twig`, якорь `#to-blind-version` в `templates/block--system-branding-block.html.twig`.
 - Поиск: форма в `templates/page.html.twig` → `path('search.view_node_search')` (страница `/search/node`, GET-параметр `keys`).
 - Сайдбары (`sidebar_first`/`sidebar_second`): в `templates/page.html.twig` рендерятся один раз с проверкой фактического вывода (`striptags|trim`) — пустой регион (напр. меню-блок без пунктов на текущей странице) не выводит `<aside>`, контент распрямляется в `col-sm-12`.
+- Фотоальбомы (вьюха `photoalbums`, путь `/about/photoalbums`): тайлы `node--photoalbum` (teaser) имеют `col-*`-классы и рендерятся без обёрток через `views-view-unformatted--photoalbums.html.twig`; сетка — flexbox в `_content.scss` (md: 3 в ряд, sm/xs: 2, ровные ряды при разной высоте подписей).
 - Чат-виджет: `page_attachments_alter` вешает внешние `https://new-cw.cc.gov.ru/...` на все страницы.
 
 ## Смежные модули в композере (для контекста)

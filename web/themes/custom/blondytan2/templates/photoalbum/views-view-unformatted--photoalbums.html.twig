@@ -1,0 +1,15 @@
+{#
+/**
+ * @file
+ * Theme override to render photoalbums view rows without wrapper <div>s.
+ *
+ * The node teaser (node--photoalbum.html.twig) already outputs Bootstrap grid
+ * classes (col-xs-6 col-sm-6 col-md-4), so rows must be direct children of
+ * the .row container. In the default unformatted template every row is wrapped
+ * in an empty <div>, which breaks the float/flex grid and produces uneven
+ * rows. See .view-photoalbums rules in styles/scss/base/_content.scss.
+ */
+#}
+{% for row in rows %}
+  {{- row.content -}}
+{% endfor %}
