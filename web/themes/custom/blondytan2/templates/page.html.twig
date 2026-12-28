@@ -91,7 +91,7 @@
             </div>
             <div id="nav-search-row" class="row hidden">
               <div class="col-md-12 nav-search-box">
-                <form action="/search/node" method="get">
+                <form action="{{ path('search.view_node_search') }}" method="get">
                   <div class="input-group">
                     <input class="form-control" name="keys" placeholder="Поиск по сайту..." type="text" />
                     <span class="input-group-btn">
@@ -178,13 +178,13 @@
         </section>
 
         {# Sidebar Second #}
-        {# {% if page.sidebar_second %} #}
+        {% if page.sidebar_second %}
           {% block sidebar_second %}
             <aside class="col-lg-3 col-md-4 col-sm-5" role="complementary">
               {{ page.sidebar_second }}
             </aside>
           {% endblock %}
-        {# {% endif %} #}
+        {% endif %}
       </div>
     </div>
   {% endblock %}

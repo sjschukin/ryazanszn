@@ -69,7 +69,7 @@
 - Bootstrap CSS/JS подключены локально из `/libraries/bootstrap/` (модуль `bootstrap_library`, bootstrap 3.x) — в `bootstrap.settings.yml` `cdn_provider: ''`.
 - Базовая тема `bootstrap` требует модули `jquery_ui`, `jquery_ui_draggable`, `jquery_ui_resizable`.
 - Blind-версия: JS в `js/global.js` (тело `css-blind`, cookie `blindVersion`), CSS в `styles/scss/blind/_content.scss`, разметка панели в `templates/html.html.twig`, якорь `#to-blind-version` в `templates/block--system-branding-block.html.twig`.
-- Поиск: форма `/search/node` в `templates/page.html.twig` (`views.search`/core search).
+- Поиск: форма в `templates/page.html.twig` → `path('search.view_node_search')` (страница `/search/node`, GET-параметр `keys`).
 - Чат-виджет: `page_attachments_alter` вешает внешние `https://new-cw.cc.gov.ru/...` на все страницы.
 
 ## Смежные модули в композере (для контекста)
