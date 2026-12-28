@@ -24,7 +24,7 @@
 | drupal-profile | `web/profiles/contrib/{$name}` |
 | drush command | `drush/Commands/contrib/{$name}` |
 
-> ⚠️ Кастомная тема сейчас лежит в `web/themes/blondytan2`, а не в `web/themes/custom/` — открытый вопрос (см. `todo.md`, P1).
+> ⚠️ Кастомная тема лежит в `web/themes/custom/blondytan2` (перенесена из `web/themes/blondytan2` в рамках P1).
 
 ## Корень проекта
 
@@ -35,7 +35,7 @@
 - `web/libraries/` — composer-управляемые библиотеки (bootstrap, chosen, colorbox, DOMPurify) — **сейчас закоммичены** (кандидат в `.gitignore`).
 - `drush/`, `extra/` — drush-команды и доп. ассеты.
 
-## Тема `blondytan2` (`web/themes/blondytan2`)
+## Тема `blondytan2` (`web/themes/custom/blondytan2`)
 
 Кастомная сабтема **Drupal Bootstrap 3** (`base theme: bootstrap`, contrib 8.x-3.45).
 
