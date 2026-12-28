@@ -1,0 +1,8 @@
+# Defaults for custom BlondyTan2 theme settings.
+#
+# Settings inherited from the Drupal Bootstrap base theme are discovered via
+# its @BootstrapSetting annotations and are not defined here.
+#
+# Note: this file only applies on a fresh theme install. Existing sites keep
+# their overrides in the site's configuration sync directory (config/<site>/sync/).
+second_text: ''

@@ -3,7 +3,7 @@ const browserSync = require('browser-sync').create();
 const sass = require('gulp-sass')(require('sass'));
 const sourcemaps = require('gulp-sourcemaps');
 
-const themeRoot = "web/themes/blondytan2/";
+const themeRoot = "web/themes/custom/blondytan2/";
 
 function browsersync() {
   browserSync.init({

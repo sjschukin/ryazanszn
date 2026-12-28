@@ -1,0 +1,9 @@
+# Schema for the theme setting configuration file of the BlondyTan2 theme.
+
+blondytan2.settings:
+  type: theme_settings
+  label: 'BlondyTan2 settings'
+  mapping:
+    second_text:
+      type: string
+      label: 'Дополнительный текст'
