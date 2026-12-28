@@ -1,7 +1,7 @@
 favicon:
   mimetype: image/vnd.microsoft.icon
-  path: themes/custom/blondytan2/favicon.ico
-  url: 'http://ard-pni.ryazanszn.ru/themes/custom/blondytan2/favicon.ico'
+  path: themes/blondytan2/favicon.ico
+  url: 'http://ard-pni.ryazanszn.ru/themes/blondytan2/favicon.ico'
   use_default: 1
 features:
   comment_user_picture: 1

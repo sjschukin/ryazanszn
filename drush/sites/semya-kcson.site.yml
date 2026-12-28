@@ -1,2 +1,4 @@
 prod:
   uri: https://semya-kcson.ryazanszn.ru
+dev:
+  uri: https://semya-kcson.ryazanszn.test

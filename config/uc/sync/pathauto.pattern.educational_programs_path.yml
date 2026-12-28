@@ -2,6 +2,8 @@ uuid: 8507c8d2-3042-46c7-a062-6b67389e77e6
 langcode: ru
 status: true
 dependencies:
+  config:
+    - node.type.education_course
   module:
     - node
 id: educational_programs_path
@@ -12,7 +14,6 @@ selection_criteria:
   46c13396-2aa1-4cbd-b50e-bc4b64d53624:
     id: 'entity_bundle:node'
     negate: false
-    uuid: 46c13396-2aa1-4cbd-b50e-bc4b64d53624
     context_mapping:
       node: node
     bundles:
