@@ -6,51 +6,15 @@
  * Place your custom PHP code in this file.
  */
 
-// function blondytan2_preprocess_node(&$variables) {
-//   //dpm($variables['elements']['field_image_news']);
-// }
-
-// function blondytan2_preprocess(&$variables, $hook) {
-//   if ($hook == 'image') {
-//     $variables['attributes']['class'][] = 'qqq';
-//     var_dump($variables);
-//   }
-// }
-
-// function blondytan2_preprocess_views_view_field(&$variables) {
-//   $view = $variables['view'];
-//   $field = $variables['field'];
-//   $row = $variables['row'];
-
-//   if ($view->id() == 'news') {
-//     if ($field->field == 'field_image') {
-//       //  foreach($field->items as $key => $item) {
-//       //    $field['items'][$key]['attributes']['class'][] = 'qqq';
-//       //  }
-
-//       // foreach($field->getItems($variables['row']) as $key => $item) {
-//       //   $item['raw']->set('class', 'qqq');
-//       // }
-
-
-//       //dpm($field->getValue($row));
-//       //debug(array_keys($variables['row']));
-//       //$field['attributes']['class'][] = 'qqq';
-//       //var_dump($view);
-//     }
-//   }
-//   //var_dump($variables['field_name']);
-//   // if ($variables['field']['element']['#name'] == 'news') {
-//   //   var_dump($variables['view']);
-//   // }
-// }
-
 /**
  * Implements hook_preprocess_block().
  */
 function blondytan2_preprocess_block(&$variables) {
-  $variables['content']['#attributes']['block'] = $variables['attributes']['id'];
-  //$variables['logo_path'] = '\Drupal::service('path.current')->getPath()';
+  // Expose the block ID to the menu suggestion alter hook, but only when the
+  // content is a render array (blocks can also render plain markup/strings).
+  if (is_array($variables['content'])) {
+    $variables['content']['#attributes']['block'] = $variables['attributes']['id'];
+  }
 }
 
 /**
@@ -78,14 +42,15 @@ function blondytan2_theme_suggestions_alter(array &$suggestions, array $variable
  * Implements hook_page_attachments_alter().
  */
 function blondytan2_page_attachments_alter(&$page) {
-  //check if current page is front page
-  //if (\Drupal::service('path.matcher')->isFrontPage()) {
-    $page['#attached']['library'][] = 'blondytan2/chat-widget-library';
-  //}
+  // Do not attach the chat widget on admin routes or user-facing pages.
+  $path = \Drupal::service('path.current')->getPath();
+  if (\Drupal::service('router.admin_context')->isAdminRoute() || strpos($path, '/user') === 0) {
+    return;
+  }
 
-  $path = $current_path = \Drupal::service('path.current')->getPath();
+  $page['#attached']['library'][] = 'blondytan2/chat-widget-library';
 
-  if($path == '/activities/social-navigator') {
+  if ($path == '/activities/social-navigator') {
     $page['#attached']['library'][] = 'blondytan2/social-navigator-library';
   }
 }

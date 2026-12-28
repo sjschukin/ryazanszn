@@ -1,153 +1,141 @@
 /**
  * @file
+ * Front-end behaviors for the BlondyTan2 theme:
+ * - "version for the visually impaired" panel (font, color and image toggles),
+ *   persisted in cookies via js-cookie (core/js-cookie);
+ * - "back to top" button;
+ * - header search panel toggle.
+ *
+ * Element lookups are scoped to the provided context so that behaviors are not
+ * re-bound on AJAX regions.
  */
 
-let toggleFontSizeElements = document.querySelectorAll('.font-toggle > .js-toggle-fontsize');
-let fontSizeClasses = ['fontsize-small', 'fontsize-middle', 'fontsize-big'];
-let toggleColorElements = document.querySelectorAll('.color-toggle > .js-toggle-color');
-let colorClasses = ['color-white', 'color-black', 'color-blue'];
-let toggleImageElements = document.querySelectorAll('.image-toggle > .js-toggle-img');
-let imageClasses = ['image-off', 'image-on'];
-
-(function (Drupal) {
+(function (Drupal, Cookies) {
   "use strict";
 
-  Drupal.behaviors.blindVersionBehavior = {
-    attach: () => {
-      let blind = getCookie('blindVersion');
+  const fontSizeClasses = ['fontsize-small', 'fontsize-middle', 'fontsize-big'];
+  const colorClasses = ['color-white', 'color-black', 'color-blue'];
+  const imageClasses = ['image-off', 'image-on'];
 
-      if (blind == 1) {
-        setBlindStyle();
-      } else {
-        setMainStyle();
-      }
-
-      document.querySelector('#to-blind-version').addEventListener('click', () => {
-        setBlindStyle();
-        setCookie('blindVersion', 1);
-        return false;
-      });
-
-      document.querySelector('.to-main-version').addEventListener('click', () => {
-        setMainStyle();
-        setCookie('blindVersion', 0);
-        return false;
-      });
-
-      for (let i = 0; i < toggleFontSizeElements.length; i++) {
-        toggleFontSizeElements[i].addEventListener('click', function () {
-          setBlindMode(toggleFontSizeElements, fontSizeClasses, i);
-          setCookie('blindFontSize', i);
-          return false;
-        });
-      }
-
-      for (let i = 0; i < toggleColorElements.length; i++) {
-        toggleColorElements[i].addEventListener('click', function () {
-          setBlindMode(toggleColorElements, colorClasses, i);
-          setCookie('blindColor', i);
-          return false;
-        });
-      }
-
-      for (let i = 0; i < toggleImageElements.length; i++) {
-        toggleImageElements[i].addEventListener('click', function () {
-          setBlindMode(toggleImageElements, imageClasses, i);
-          setCookie('blindImage', i);
-          return false;
-        });
-      }
-    },
-  };
-
-  function setBlindStyle() {
-    let fontSizeIndex = getCookie('blindFontSize');
-    let colorIndex = getCookie('blindColor');
-    let imageIndex = getCookie('blindImage');
-
-    setBlindMode(toggleFontSizeElements, fontSizeClasses, fontSizeIndex);
-    setBlindMode(toggleColorElements, colorClasses, colorIndex);
-    setBlindMode(toggleImageElements, imageClasses, imageIndex);
-
-    document.body.classList.add('css-blind');
-  }
-
-  function setMainStyle() {
-    document.body.classList.remove('fontsize-small', 'fontsize-middle', 'fontsize-big', 'color-white', 'color-black', 'color-blue', 'css-blind');
-  }
-
-  function setBlindMode(elements, classes, index) {
-    if (index === undefined) {
+  /**
+   * Applies the selected option: highlights the toggle and sets the body class.
+   */
+  function applyOption(elements, classes, index) {
+    if (!Number.isInteger(index) || index < 0 || index >= classes.length) {
       index = 0;
     }
-
-    for (let i = 0; i < elements.length; i++) {
-      if (i == index) {
-        elements[i].classList.add('selected');
-      }
-      else {
-        elements[i].classList.remove('selected');
-      }
-    }
-
+    elements.forEach((element, i) => {
+      element.classList.toggle('selected', i === index);
+    });
     document.body.classList.remove(...classes);
     document.body.classList.add(classes[index]);
   }
 
-  function setCookie(name, value) {
-    let date = new Date;
-    date.setTime(date.getTime() + 24 * 60 * 60 * 1000 * 7);
-    document.cookie = name + '=' + value + ';path=/;expires=' + date.toUTCString();
-  }
-
-  function getCookie(name) {
-    name = name + '=';
-
-    const decodedCookie = decodeURIComponent(document.cookie);
-    const cookies = decodedCookie.split(';');
-
-    for (let i = 0; i < cookies.length; i++) {
-      const cookie = cookies[i].trim();
-
-      if (cookie.indexOf(name) == 0) {
-        return cookie.substring(name.length, cookie.length);
-      }
-    }
-  }
-
-  // to the top navigation *********************
-  let backTop = document.getElementById('back-top');
-
-  if (backTop) {
-    window.onscroll = function() {
-      if (document.body.scrollTop > 20 || document.documentElement.scrollTop > 20) {
-        backTop.classList.add('active');
-      } else {
-        backTop.classList.remove('active');
-      }
-    }
-
-    backTop.onclick = function() {
-      window.scroll({
-        top: 0,
-        left: 0,
-        behavior: 'smooth'
+  /**
+   * Binds the toggle click handlers and persists the selection in a cookie.
+   */
+  function bindOptionToggle(elements, classes, cookieName) {
+    elements.forEach((element, index) => {
+      element.addEventListener('click', event => {
+        event.preventDefault();
+        applyOption(elements, classes, index);
+        Cookies.set(cookieName, index, {expires: 7, path: '/'});
       });
-    }
+    });
   }
 
-  // search navigation panel *********************
-  let searchButton = document.getElementById('search-button');
+  Drupal.behaviors.blindVersionBehavior = {
+    attach: function (context) {
+      const toBlindVersion = context.querySelector('#to-blind-version');
+      const toMainVersion = context.querySelector('.to-main-version');
+      const fontSizeElements = context.querySelectorAll('.font-toggle > .js-toggle-fontsize');
+      const colorElements = context.querySelectorAll('.color-toggle > .js-toggle-color');
+      const imageElements = context.querySelectorAll('.image-toggle > .js-toggle-img');
 
-  if (searchButton) {
-    searchButton.onclick = function() {
-      document.getElementById('nav-menu-row').classList.add('hidden');
-      document.getElementById('nav-search-row').classList.remove('hidden');
-    }
+      const applyBlindStyles = function () {
+        applyOption(fontSizeElements, fontSizeClasses, parseInt(Cookies.get('blindFontSize'), 10));
+        applyOption(colorElements, colorClasses, parseInt(Cookies.get('blindColor'), 10));
+        applyOption(imageElements, imageClasses, parseInt(Cookies.get('blindImage'), 10));
+        document.body.classList.add('css-blind');
+      };
 
-    document.getElementById('search-button-cancel').onclick = function() {
-      document.getElementById('nav-search-row').classList.add('hidden');
-      document.getElementById('nav-menu-row').classList.remove('hidden');
-    }
-  }
+      const clearBlindStyles = function () {
+        document.body.classList.remove('css-blind', ...fontSizeClasses, ...colorClasses, ...imageClasses);
+      };
+
+      if (parseInt(Cookies.get('blindVersion'), 10) === 1) {
+        applyBlindStyles();
+      }
+      else {
+        clearBlindStyles();
+      }
+
+      // Switch to the visually impaired version.
+      if (toBlindVersion) {
+        toBlindVersion.addEventListener('click', event => {
+          event.preventDefault();
+          applyBlindStyles();
+          Cookies.set('blindVersion', 1, {expires: 7, path: '/'});
+        });
+      }
+
+      // Switch back to the main version.
+      if (toMainVersion) {
+        toMainVersion.addEventListener('click', event => {
+          event.preventDefault();
+          clearBlindStyles();
+          Cookies.set('blindVersion', 0, {expires: 7, path: '/'});
+        });
+      }
+
+      bindOptionToggle(fontSizeElements, fontSizeClasses, 'blindFontSize');
+      bindOptionToggle(colorElements, colorClasses, 'blindColor');
+      bindOptionToggle(imageElements, imageClasses, 'blindImage');
+    },
+  };
+
+  Drupal.behaviors.backTopBehavior = {
+    attach: function (context) {
+      const backTop = context.querySelector('#back-top');
+      if (!backTop) {
+        return;
+      }
+      window.addEventListener('scroll', function () {
+        backTop.classList.toggle('active', document.body.scrollTop > 20 || document.documentElement.scrollTop > 20);
+      }, {passive: true});
+
+      backTop.addEventListener('click', event => {
+        event.preventDefault();
+        window.scroll({top: 0, left: 0, behavior: 'smooth'});
+      });
+    },
+  };
+
+  Drupal.behaviors.searchPanelBehavior = {
+    attach: function (context) {
+      const searchButton = context.querySelector('#search-button');
+      if (!searchButton) {
+        return;
+      }
+      const menuRow = context.querySelector('#nav-menu-row');
+      const searchRow = context.querySelector('#nav-search-row');
+      const cancelButton = context.querySelector('#search-button-cancel');
+
+      if (!menuRow || !searchRow || !cancelButton) {
+        return;
+      }
+
+      searchButton.addEventListener('click', event => {
+        event.preventDefault();
+        menuRow.classList.add('hidden');
+        searchRow.classList.remove('hidden');
+      });
+
+      cancelButton.addEventListener('click', event => {
+        event.preventDefault();
+        searchRow.classList.add('hidden');
+        menuRow.classList.remove('hidden');
+      });
+    },
+  };
 })(Drupal, window.Cookies);
