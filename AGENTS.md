@@ -6,8 +6,9 @@
 
 - **CMS:** Drupal 10 (`drupal/core ^10`), установка в подкаталог `web/`, document root = `web/`.
 - **Composer-проект:** `composer.json` (шаблон `drupal/recommended-project` с relocated document root).
-- **Мультисайт:** несколько сайтов, конфигурация раздельно в `config/<site>/sync/`:
-  - `config/di/`, `config/portal/`, `config/uc/`, `config/upr/`, `config/semya/`.
+- **Мультисайт:** конфигурация раздельно в `config/<site>/sync/`:
+  - Sync-каталоги: `config/di/`, `config/portal/`, `config/semya/`, `config/uc/`, `config/upr/`, `config/urburo/`.
+  - Каталоги сайтов в `web/sites/`: `default`, `el-pni`, `semya-kcson`, `uc`, `upr`, `urburo` (маппинг сайт ↔ sync-каталог задаётся в `web/sites/sites.php` и может отличаться от названий).
   - Актуальный конфиг темы/блоков для многих задач — в `config/uc/sync/` (тема используется именно там: `system.theme.yml` → `default: blondytan2`).
 - **Сборка стилей:** Gulp 4 + `gulp-sass` (dart-sass). Файлы: `gulpfile.js`, `package.json`, `node_modules/`.
 - Инструменты: `drush/drush` (папка `drush/`), `extra/` (вспомогательное).
