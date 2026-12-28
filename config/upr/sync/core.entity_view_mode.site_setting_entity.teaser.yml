@@ -1,3 +1,4 @@
+uuid: 507b6477-3f04-48b6-9654-3881e8c3cdbe
 langcode: ru
 status: true
 dependencies:
@@ -8,5 +9,6 @@ dependencies:
       - site_settings
 id: site_setting_entity.teaser
 label: Teaser
+description: ''
 targetEntityType: site_setting_entity
 cache: true

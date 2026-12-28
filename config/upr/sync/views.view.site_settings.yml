@@ -1,4 +1,4 @@
-uuid: null
+uuid: 38e18dd6-761d-4569-9237-b8b48cac8065
 langcode: ru
 status: true
 dependencies:
@@ -470,8 +470,8 @@ display:
           entity_type: site_setting_entity
           entity_field: group
           plugin_id: string
-          operator: contains
-          value: ''
+          operator: or
+          value: null
           group: 1
           exposed: true
           expose:

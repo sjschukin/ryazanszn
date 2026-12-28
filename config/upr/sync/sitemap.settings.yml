@@ -110,6 +110,7 @@ plugins:
     settings:
       title: 'User account menu'
       show_disabled: false
+      menu_depth: 9
   'menu:admin':
     base_plugin: menu
     enabled: false
@@ -117,6 +118,7 @@ plugins:
     settings:
       title: Администрирование
       show_disabled: false
+      menu_depth: 9
   'menu:devel':
     enabled: false
     weight: -50
@@ -130,6 +132,7 @@ plugins:
     settings:
       title: Администрирование
       show_disabled: false
+      menu_depth: 9
   'menu:footer':
     base_plugin: menu
     enabled: false
@@ -137,6 +140,7 @@ plugins:
     settings:
       title: Подвал
       show_disabled: false
+      menu_depth: 9
   'menu:main':
     base_plugin: menu
     enabled: true
@@ -144,6 +148,7 @@ plugins:
     settings:
       title: 'Главное меню'
       show_disabled: false
+      menu_depth: 9
   'menu:tools':
     base_plugin: menu
     enabled: false
@@ -151,6 +156,7 @@ plugins:
     settings:
       title: Tools
       show_disabled: false
+      menu_depth: 9
   frontpage:
     base_plugin: frontpage
     enabled: false
