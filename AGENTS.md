@@ -80,6 +80,7 @@
 - Базовая тема `bootstrap` требует модули `jquery_ui`, `jquery_ui_draggable`, `jquery_ui_resizable`.
 - Blind-версия: JS в `js/global.js` (тело `css-blind`, cookie `blindVersion`), CSS в `styles/scss/blind/_content.scss`, разметка панели в `templates/html.html.twig`, якорь `#to-blind-version` в `templates/block--system-branding-block.html.twig`.
 - Поиск: форма в `templates/page.html.twig` → `path('search.view_node_search')` (страница `/search/node`, GET-параметр `keys`).
+- Сайдбары (`sidebar_first`/`sidebar_second`): в `templates/page.html.twig` рендерятся один раз с проверкой фактического вывода (`striptags|trim`) — пустой регион (напр. меню-блок без пунктов на текущей странице) не выводит `<aside>`, контент распрямляется в `col-sm-12`.
 - Чат-виджет: `page_attachments_alter` вешает внешние `https://new-cw.cc.gov.ru/...` на все страницы.
 
 ## Смежные модули в композере (для контекста)

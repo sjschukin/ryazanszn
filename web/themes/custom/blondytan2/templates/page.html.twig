@@ -114,6 +114,16 @@
     <div role="main" class="main-container {{ container }} js-quickedit-main-content">
       <div class="row">
 
+        {# Sidebar regions are rendered once and checked against their actual
+           output, so a sidebar with no rendered content (e.g. a menu block
+           without items) neither keeps its column nor narrows the content.
+           `striptags` removes tags and HTML comments (incl. Twig debug
+           output), leaving the real text content for the emptiness check. #}
+        {% set sidebar_first %}{{ page.sidebar_first }}{% endset %}
+        {% set sidebar_second %}{{ page.sidebar_second }}{% endset %}
+        {% set has_sidebar_first = sidebar_first|striptags|trim is not empty %}
+        {% set has_sidebar_second = sidebar_second|striptags|trim is not empty %}
+
         {# Header #}
         {% if page.header %}
           {% block header %}
@@ -124,10 +134,10 @@
         {% endif %}
 
         {# Sidebar First #}
-        {% if page.sidebar_first %}
+        {% if has_sidebar_first %}
           {% block sidebar_first %}
             <aside class="col-lg-3 col-md-4 col-sm-5" role="complementary">
-              {{ page.sidebar_first }}
+              {{ sidebar_first }}
             </aside>
           {% endblock %}
         {% endif %}
@@ -135,10 +145,10 @@
         {# Content #}
         {%
           set content_classes = [
-            page.sidebar_first and page.sidebar_second ? 'col-lg-6 col-md-5 col-sm-4',
-            page.sidebar_first and page.sidebar_second is empty ? 'col-lg-9 col-md-8 col-sm-7',
-            page.sidebar_second and page.sidebar_first is empty ? 'col-lg-9 col-md-8 col-sm-7',
-            page.sidebar_first is empty and page.sidebar_second is empty ? 'col-sm-12'
+            has_sidebar_first and has_sidebar_second ? 'col-lg-6 col-md-5 col-sm-4',
+            has_sidebar_first and not has_sidebar_second ? 'col-lg-9 col-md-8 col-sm-7',
+            has_sidebar_second and not has_sidebar_first ? 'col-lg-9 col-md-8 col-sm-7',
+            not has_sidebar_first and not has_sidebar_second ? 'col-sm-12'
           ]
         %}
         <section{{ content_attributes.addClass(content_classes) }}>
@@ -178,10 +188,10 @@
         </section>
 
         {# Sidebar Second #}
-        {% if page.sidebar_second %}
+        {% if has_sidebar_second %}
           {% block sidebar_second %}
             <aside class="col-lg-3 col-md-4 col-sm-5" role="complementary">
-              {{ page.sidebar_second }}
+              {{ sidebar_second }}
             </aside>
           {% endblock %}
         {% endif %}
