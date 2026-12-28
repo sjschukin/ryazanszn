@@ -1,0 +1,29 @@
+uuid: 7694051b-e6fb-4060-bc8f-c305c3b00a0f
+langcode: ru
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_assistance_type
+    - node.type.organization
+    - taxonomy.vocabulary.assistance_types
+id: node.organization.field_assistance_type
+field_name: field_assistance_type
+entity_type: node
+bundle: organization
+label: 'Вид помощи'
+description: ''
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      assistance_types: assistance_types
+    sort:
+      field: name
+      direction: asc
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

@@ -1,0 +1,9 @@
+uuid: 2ee16203-0e55-4e7a-98d7-4a08b5b980e3
+langcode: ru
+status: true
+dependencies: {  }
+name: Районы
+vid: districts
+description: null
+weight: 0
+new_revision: false

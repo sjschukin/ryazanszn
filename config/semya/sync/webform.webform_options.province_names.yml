@@ -1,0 +1,27 @@
+uuid: 8a4886dc-b203-4a37-ab8b-db1e31cf212f
+langcode: ru
+status: true
+dependencies:
+  enforced:
+    module:
+      - webform
+_core:
+  default_config_hash: aaEeYBWoWETLKX2ivmZBpUAd3uPe2iPNydaxBuLPXKc
+id: province_names
+label: 'Названия провинций'
+category: Географический
+likert: false
+options: |
+  Alberta: Альберта
+  'British Columbia': 'Британская Колумбия'
+  Manitoba: Манитоба
+  'New Brunswick': 'Нью-Брансуик'
+  'Newfoundland and Labrador': 'Ньюфаундленд и Лабрадор'
+  'Nova Scotia': 'Новая Шотландия'
+  'Northwest Territories': 'Северо-Западные территории'
+  Nunavut: Нунавут
+  Ontario: Онтарио
+  'Prince Edward Island': 'Остров Принца Эдуарда'
+  Quebec: Квебек
+  Saskatchewan: Саскачеван
+  Yukon: Юкон

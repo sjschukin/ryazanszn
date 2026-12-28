@@ -1,0 +1,17 @@
+uuid: e4ddae6f-1fa0-4bc5-941f-5b071c1182c4
+langcode: ru
+status: true
+dependencies:
+  module:
+    - menu_ui
+third_party_settings:
+  menu_ui:
+    available_menus: {  }
+    parent: ''
+name: Учреждение
+type: organization
+description: 'Организация, отображаемая на интерактивной карте, которая предоставляет определенные виды помощи.'
+help: null
+new_revision: false
+preview_mode: 1
+display_submitted: false

@@ -1,0 +1,11 @@
+uuid: da23c6f4-19d4-4419-ae8d-fd6ad0b4c6dc
+langcode: ru
+status: true
+dependencies:
+  config:
+    - taxonomy.vocabulary.assistance_types
+id: taxonomy_term.assistance_types
+target_entity_type_id: taxonomy_term
+target_bundle: assistance_types
+default_langcode: site_default
+language_alterable: false

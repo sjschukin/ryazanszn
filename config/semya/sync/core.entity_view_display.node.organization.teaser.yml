@@ -1,0 +1,35 @@
+uuid: e77116af-cb94-4f04-879e-7580838312be
+langcode: ru
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.teaser
+    - field.field.node.organization.field_address
+    - field.field.node.organization.field_assistance_type
+    - field.field.node.organization.field_district
+    - field.field.node.organization.field_email
+    - field.field.node.organization.field_other_info
+    - field.field.node.organization.field_phonenumber
+    - field.field.node.organization.field_website
+    - node.type.organization
+  module:
+    - user
+id: node.organization.teaser
+targetEntityType: node
+bundle: organization
+mode: teaser
+content:
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  field_address: true
+  field_assistance_type: true
+  field_district: true
+  field_email: true
+  field_other_info: true
+  field_phonenumber: true
+  field_website: true
+  langcode: true

@@ -1,0 +1,19 @@
+uuid: 62e7db38-00d1-49e9-82d7-7e95ad1a5ae6
+langcode: ru
+status: true
+dependencies:
+  module:
+    - node
+    - text
+id: node.field_other_info
+field_name: field_other_info
+entity_type: node
+type: text_long
+settings: {  }
+module: text
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

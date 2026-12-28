@@ -1,0 +1,11 @@
+uuid: fcec442a-31d2-4578-913b-2086e49fd279
+langcode: ru
+status: true
+dependencies:
+  config:
+    - taxonomy.vocabulary.districts
+id: taxonomy_term.districts
+target_entity_type_id: taxonomy_term
+target_bundle: districts
+default_langcode: site_default
+language_alterable: false

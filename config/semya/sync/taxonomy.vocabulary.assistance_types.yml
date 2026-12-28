@@ -1,0 +1,9 @@
+uuid: 6ca36a5d-890f-4f7c-8138-48d0a14cd1d7
+langcode: ru
+status: true
+dependencies: {  }
+name: 'Виды помощи'
+vid: assistance_types
+description: null
+weight: 0
+new_revision: false
