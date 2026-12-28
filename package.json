@@ -4,6 +4,10 @@
   "description": "Drupal 8 site for ryazanszn.ru",
   "main": "index.js",
   "scripts": {
+    "build": "gulp build --production",
+    "clean": "gulp clean",
+    "dev": "gulp",
+    "styles": "gulp styles",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "repository": {
@@ -19,12 +23,10 @@
   "devDependencies": {
     "browser-sync": "^2.29.3",
     "gulp": "^4.0.2",
-    "gulp-beautify": "^3.0.0",
-    "gulp-imagemin": "^7.1.0",
-    "gulp-load-plugins": "^2.0.7",
+    "gulp-autoprefixer": "^8.0.0",
+    "gulp-clean-css": "^4.3.0",
     "gulp-sass": "^5.1.0",
     "gulp-sourcemaps": "^3.0.0",
-    "gulp-uglify": "^3.0.2",
     "sass": "^1.62.1"
   }
 }

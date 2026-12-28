@@ -9,7 +9,7 @@ bootstrap:
 global-styling:
   css:
     theme:
-      styles/css/overrides.min.css: {}
+      styles/vendor/overrides.min.css: { minified: true }
       styles/css/style.css: {}
       styles/css/blind.css: {}
   js:

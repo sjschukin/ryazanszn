@@ -50,8 +50,9 @@
 - `blondytan2.theme` — PHP: `preprocess_block` (пробрасывает атрибут `block`), суггешены меню/views, `page_attachments_alter` (чат-виджет и соц-навигатор), `form_system_theme_settings_alter` (настройка `second_text`).
 - `config/install/blondytan2.settings.yml` — дефолты настроек темы (сейчас пусто).
 - `config/schema/THEMENAME.schema.yml` — ⚠️ НЕ переименован: должен быть `blondytan2.schema.yml` (todo.md P1).
-- `styles/scss/` — исходники: `style.scss`, `blind.scss` + папки `base/`, `components/`, `blind/`.
-- `styles/css/` — **выходная папка сборки** (коммитится сейчас): `style.css`, `blind.css`, `overrides.min.css` + `.map`.
+- `styles/scss/` — исходники: `style.scss`, `blind.scss` (entrypoints) + папки `base/`, `components/`, `blind/` (partials `_*.scss` только импортируются).
+- `styles/css/` — выходная папка сборки: `style.css`, `blind.css` (production-версия коммитится, `*.css.map` — в `.gitignore`).
+- `styles/vendor/` — вручную поддерживаемые CSS (например `overrides.min.css`, см. `libraries.yml`), сборкой не генерируются.
 - `templates/` — twig-шаблоны: базовые (`html`, `page`, `region--content`, `menu*`), нодовые (`node--employee`, `node--news` и т.д. по папкам `documents/`, `news/`, `photoalbum/`, `portal/`), views/tree (`views-bootstrap-table`, `views__tree`).
 - `js/` — `global.js` (версия для слабовидящих, back-to-top, поиск), `social-navigator.js`.
 - `fonts/` — Montserrat/SegoeUI, **не используются** (Google Fonts идёт из scss).
@@ -59,10 +60,19 @@
 
 ### Сборка стилей (gulpfile.js)
 
-- `gulp styles` / `gulp build` → компилит `styles/scss/**/*.scss` в `styles/css/` с sourcemap'ами.
-- `gulp` (default) → `styles` + browser-sync (прокси `upr.ryazanszn.test`) + watch (`css`, `js`, `images`, `templates`).
-- ⚠️ Глоб `**/*.scss` компилирует «всё»; работает только потому, что partial-файлы с `_` игнорируются компилятором. `overrides.min.css` сборкой не генерируется.
-- ⚠️ Хардкод домена прокси; нет autoprefixer/minify/clean (todo.md P3).
+- `npm run dev` (= `gulp`) — `styles` + browser-sync (прокси `$BROWSER_SYNC_PROXY`, дефолт `upr.ryazanszn.test`) + watch (`scss`, `css`, `js`, `images`, `templates`). Dev-режим: sourcemaps, без минификации.
+- `npm run build` (= `gulp build --production`) — `clean` → компиляция `style.scss`/`blind.scss` в `styles/css/` с autoprefixer и минификацией, без sourcemaps. Именно это состояние коммитится.
+- `npm run clean` (= `gulp clean`) — удаление `styles/css/` (папку `styles/vendor/` не трогает).
+- Entrypoints явные (массив `scssEntries`); partial-файлы `_*.scss` только импортируются.
+
+### Порядок действий при изменении SCSS (обязательно для агента)
+
+1. Внести правки в `web/themes/custom/blondytan2/styles/scss/` (`style.scss`, `blind.scss`, partials `_*.scss`).
+2. Для локальной итерации — `npm run dev` (watch + browser-sync; dev-сборка со sourcemaps, **без** минификации).
+3. **Перед коммитом** — `npm run build` (production): `clean` + компиляция + autoprefixer + минификация. Шаг обязателен: `styles/css/style.css` и `styles/css/blind.css` закоммичены, на проде отдаются именно они.
+4. Проверить `git status`: должны быть изменены и SCSS-исходники, и скомпилированные CSS. `*.css.map` коммитить нельзя (в `.gitignore`); dev-результат (`gulp styles` без `--production`) тоже не коммитить.
+5. После деплоя сбросить кэш Drupal на каждом затронутом сайте: `drush -l <site> cr` (иначе может отдаваться старый CSS/агрегированный файл).
+6. Правило: правки CSS делать только через SCSS-исходники — ручные правки в `styles/css/*.css` будут потеряны при следующей сборке (`clean`).
 
 ### Ключевые завязки/основные точки
 
