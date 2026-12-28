@@ -175,32 +175,29 @@
 
 /* Фотоальбомы: тайлы node--photoalbum (col-xs-6 col-sm-6 col-md-4)
    рендерятся без обёрток (views-view-unformatted--photoalbums) прямо в .row.
-   Flexbox даёт ровные ряды при разной высоте подписей и сохраняет адаптив:
-   md — 3 в ряд, sm/xs — 2 в ряд. */
+   Flexbox без растяжки (align-items: flex-start): фото ровно по верхней
+   границе, подпись идёт под своим фото и «отталкивает» следующий ряд вниз;
+   количество в ряду всегда одинаковое (md — 3, sm/xs — 2). */
 .view-photoalbums .view-content.row {
   display: flex;
   flex-wrap: wrap;
+  align-items: flex-start;
 
   .photoalbum {
     &.teaser {
       float: none;
-      display: flex;
-      flex-direction: column;
       margin-bottom: 20px;
 
-      figure {
-        flex: 1;
+      /* Фото центрируется по горизонтали в своей ячейке (flex надёжнее
+         text-align — не зависит от inline/block режима картинки) и не
+         вылезает за пределы ячейки на узких экранах. */
+      .field--name-field-photoalbum-image {
         display: flex;
-        flex-direction: column;
+        justify-content: center;
 
-        a {
-          flex: 1;
-          display: flex;
-          flex-direction: column;
-
-          figcaption {
-            margin-top: auto;
-          }
+        img {
+          max-width: 100%;
+          height: auto;
         }
       }
     }
