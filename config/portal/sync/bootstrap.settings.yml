@@ -1,7 +1,7 @@
 favicon:
   mimetype: image/vnd.microsoft.icon
   path: ''
-  url: 'http://ryazanszn.ru/themes/bootstrap/favicon.ico'
+  url: ''
   use_default: true
 features:
   comment_user_picture: true

@@ -55,7 +55,7 @@
 - `styles/vendor/` — вручную поддерживаемые CSS (например `overrides.min.css`, см. `libraries.yml`), сборкой не генерируются.
 - `templates/` — twig-шаблоны: базовые (`html`, `page`, `region--content`, `menu*`), нодовые (`node--employee`, `node--news` и т.д. по папкам `documents/`, `news/`, `photoalbum/`, `portal/`), views/tree (`views-bootstrap-table`, `views__tree`).
 - `js/` — `global.js` (версия для слабовидящих, back-to-top, поиск), `social-navigator.js`.
-- `fonts/` — Montserrat/SegoeUI, **не используются** (Google Fonts идёт из scss).
+- Шрифты: Google Fonts (Cuprum, Roboto Condensed) через `@import` в `styles/scss/base/_typography.scss` (локальная папка `fonts/` удалена как неиспользуемая).
 - `favicon/`, `images/`, `logo.svg`, `screenshot.png`.
 
 ### Сборка стилей (gulpfile.js)
