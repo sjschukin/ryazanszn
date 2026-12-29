@@ -1,0 +1,130 @@
+/**
+ * Стили страницы «Инструкция по редактированию сайта» (админ-тема Claro).
+ */
+
+.ryazanszn-help-instructions {
+  max-width: 960px;
+}
+
+/* Оглавление */
+.ryazanszn-help-instructions .help-toc {
+  margin: 1rem 0 2rem;
+  padding: 1rem 1.25rem;
+  background: #f5f7fa;
+  border: 1px solid #d3d4d9;
+  border-radius: 4px;
+}
+
+.ryazanszn-help-instructions .help-toc strong {
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.ryazanszn-help-instructions .help-toc ol {
+  margin: 0;
+  padding-left: 1.4rem;
+  columns: 2;
+  column-gap: 2.5rem;
+}
+
+/* Заголовки */
+.ryazanszn-help-instructions h2 {
+  margin-top: 2rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid #d3d4d9;
+  scroll-margin-top: 1rem;
+}
+
+.ryazanszn-help-instructions h3 {
+  margin-top: 1.5rem;
+}
+
+.ryazanszn-help-instructions ul,
+.ryazanszn-help-instructions ol {
+  margin: 0.75rem 0 1rem 1.5rem;
+  padding: 0;
+}
+
+.ryazanszn-help-instructions li {
+  margin-bottom: 0.35rem;
+}
+
+/* Код */
+.ryazanszn-help-instructions code {
+  padding: 0.15rem 0.35rem;
+  background: #f3f4f9;
+  border: 1px solid #dcdee0;
+  border-radius: 3px;
+  font-size: 0.9em;
+}
+
+/* Заметки (Quote / Intense Quote из исходника) */
+.ryazanszn-help-instructions .help-note {
+  margin: 1rem 0;
+  padding: 0.8rem 1rem;
+  border-left: 5px solid #0084b0;
+  background: #e5f5fa;
+}
+
+.ryazanszn-help-instructions .help-note p {
+  margin: 0;
+}
+
+.ryazanszn-help-instructions .help-note--important {
+  border-left-color: #d72222;
+  background: #fdecea;
+  font-weight: 600;
+}
+
+/* Скриншоты */
+.ryazanszn-help-instructions .help-figure {
+  margin: 0.75rem 0;
+  text-align: center;
+}
+
+.ryazanszn-help-instructions .help-figure img {
+  max-width: 100%;
+  height: auto;
+  border: 1px solid #d3d4d9;
+  border-radius: 4px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* Таблицы */
+.ryazanszn-help-instructions .help-table {
+  width: 100%;
+  margin: 1rem 0;
+  border-collapse: collapse;
+}
+
+.ryazanszn-help-instructions .help-table th,
+.ryazanszn-help-instructions .help-table td {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #d3d4d9;
+  vertical-align: top;
+  text-align: left;
+}
+
+.ryazanszn-help-instructions .help-table tr:nth-child(even) td {
+  background: #f7f8fa;
+}
+
+/* Таблица кнопок редактора (иконка + описание) */
+.ryazanszn-help-instructions .help-table-icons td.help-table-icon {
+  width: 50px;
+  text-align: center;
+}
+
+.ryazanszn-help-instructions .help-table-icons img {
+  max-width: 42px;
+  max-height: 28px;
+}
+
+/* Подпись «дата последних изменений» */
+.ryazanszn-help-instructions .help-updated {
+  margin-top: 2.5rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid #d3d4d9;
+  color: #6b6b73;
+  font-size: 0.9em;
+}

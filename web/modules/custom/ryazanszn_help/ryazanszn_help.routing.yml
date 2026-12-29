@@ -1,0 +1,7 @@
+ryazanszn_help.instructions:
+  path: '/admin/help/instructions'
+  defaults:
+    _controller: '\Drupal\ryazanszn_help\Controller\HelpInstructionsController::content'
+    _title: 'Инструкция по редактированию сайта'
+  requirements:
+    _permission: 'access help pages'

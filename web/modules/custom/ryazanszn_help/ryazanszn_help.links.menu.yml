@@ -1,0 +1,8 @@
+# Пункт в разделе «Справка» админ-меню (родитель — help.main).
+# Доступ к пункту наследуется от маршрута (_permission: access help pages).
+ryazanszn_help.instructions:
+  title: 'Инструкция по редактированию сайта'
+  description: 'Пошаговая инструкция по редактированию и наполнению сайта'
+  route_name: ryazanszn_help.instructions
+  parent: help.main
+  weight: -10

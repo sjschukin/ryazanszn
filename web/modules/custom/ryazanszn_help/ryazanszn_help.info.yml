@@ -1,0 +1,8 @@
+name: 'Справка: инструкция по редактированию'
+type: module
+description: 'Страница «Инструкция по редактированию сайта» в админ-меню (раздел «Справка»). Общая для всех сайтов мультисайта — текст правится в одном месте.'
+package: 'ryazanszn'
+core_version_requirement: ^10.5 || ^11
+dependencies:
+  - drupal:help
+  - drupal:system

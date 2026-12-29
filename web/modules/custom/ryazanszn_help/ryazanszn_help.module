@@ -1,0 +1,19 @@
+<?php
+
+/**
+ * @file
+ * Hook implementations for ryazanszn_help module.
+ */
+
+/**
+ * Implements hook_theme().
+ */
+function ryazanszn_help_theme($existing, $type, $theme, $path) {
+  return [
+    'ryazanszn_help_instructions' => [
+      'variables' => ['content' => NULL, 'img_path' => NULL],
+      'template' => 'ryazanszn-help-instructions',
+      'path' => $path . '/templates',
+    ],
+  ];
+}
