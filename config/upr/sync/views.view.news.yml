@@ -3,6 +3,7 @@ langcode: ru
 status: true
 dependencies:
   config:
+    - core.entity_view_mode.node.news_block
     - core.entity_view_mode.node.teaser
     - field.storage.node.body
     - field.storage.node.field_image
@@ -431,12 +432,10 @@ display:
           col_md: col-md-6
           col_lg: col-lg-6
       row:
-        type: fields
+        type: 'entity:node'
         options:
-          default_field_elements: true
-          inline: {  }
-          separator: ''
-          hide_empty: false
+          relationship: none
+          view_mode: news_block
       defaults:
         title: false
         css_class: false
@@ -795,12 +794,10 @@ display:
           row_class: 'content clearfix'
           default_row_class: false
       row:
-        type: fields
+        type: 'entity:node'
         options:
-          default_field_elements: true
-          inline: {  }
-          separator: ''
-          hide_empty: false
+          relationship: none
+          view_mode: teaser
       defaults:
         style: false
         row: false

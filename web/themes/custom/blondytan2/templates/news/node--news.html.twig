@@ -75,22 +75,39 @@
   ]
 %}
 {% set created_date = node.getCreatedTime|date('d.m.Y') %}
-<article{{ attributes.addClass(classes) }}>
-  {{ title_prefix }}
-  {% if not page %}
-    <h2{{ title_attributes }}>
+
+{% if teaser %}
+  {# Teaser для ленты новостей (вьюха news, дисплей «Новости»).
+     Повторяет структуру бывшего fields-листинга: заголовок → дата →
+     картинка слева → анонс. Ряд-обёртку даёт views-view-unformatted--news. #}
+  <article{{ attributes.addClass(classes) }}>
+    {{ title_prefix }}
+    <div><h2{{ title_attributes }}>
       <a href="{{ url }}" rel="bookmark">{{ label }}</a>
-    </h2>
-  {% endif %}
-  {{ title_suffix }}
-  <footer>
-    <h6>{{ created_date }}</h6>
-    {{ metadata }}
-  </footer>
-  <div{{ content_attributes.addClass('content') }}>
-      {{ content.body }}
-      <div class="clearfix">
-        {{ content.field_image_news }}
-      </div>
-  </div>
-</article>
+    </h2></div>
+    {{ title_suffix }}
+    <div><h6><time>{{ created_date }}</time></h6></div>
+    <div class="pull-left">{{ content.field_image }}</div>
+    <div>{{ content.body }}</div>
+  </article>
+{% else %}
+  <article{{ attributes.addClass(classes) }}>
+    {{ title_prefix }}
+    {% if not page %}
+      <h2{{ title_attributes }}>
+        <a href="{{ url }}" rel="bookmark">{{ label }}</a>
+      </h2>
+    {% endif %}
+    {{ title_suffix }}
+    <footer>
+      <h6>{{ created_date }}</h6>
+      {{ metadata }}
+    </footer>
+    <div{{ content_attributes.addClass('content') }}>
+        {{ content.body }}
+        <div class="clearfix">
+          {{ content.field_image_news }}
+        </div>
+    </div>
+  </article>
+{% endif %}

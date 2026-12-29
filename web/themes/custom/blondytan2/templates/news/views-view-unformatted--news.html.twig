@@ -1,0 +1,14 @@
+{#
+/**
+ * @file
+ * Theme override to render news view rows with the same wrapper as the old
+ * fields-based listing: each row is <div class="content clearfix">.
+ * Keeps the exact same design after switching the view to entity rows
+ * (node teaser). See also node--news.html.twig (teaser branch).
+ */
+#}
+{% for row in rows %}
+  <div class="content clearfix">
+    {{ row.content }}
+  </div>
+{% endfor %}
