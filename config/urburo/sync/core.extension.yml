@@ -52,6 +52,7 @@ module:
   recaptcha: 0
   recaptcha_v3: 0
   recreate_block_content: 0
+  ryazanszn_help: 0
   search: 0
   shortcut: 0
   sitemap: 0

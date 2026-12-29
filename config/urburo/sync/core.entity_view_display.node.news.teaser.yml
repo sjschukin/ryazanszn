@@ -5,6 +5,7 @@ dependencies:
   config:
     - core.entity_view_mode.node.teaser
     - field.field.node.news.body
+    - field.field.node.news.field_image
     - field.field.node.news.field_image_news
     - image.style.rectangle_mini
     - node.type.news
@@ -23,9 +24,9 @@ content:
     settings:
       trim_length: 600
     third_party_settings: {  }
-    weight: 101
+    weight: 1
     region: content
-  field_image_news:
+  field_image:
     type: image
     label: hidden
     settings:
@@ -37,5 +38,6 @@ content:
     weight: 0
     region: content
 hidden:
+  field_image_news: true
   langcode: true
   links: true

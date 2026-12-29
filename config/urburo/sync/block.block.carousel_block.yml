@@ -12,7 +12,7 @@ dependencies:
 id: carousel_block
 theme: blondytan2
 region: content
-weight: -12
+weight: -13
 provider: null
 plugin: 'block_content:7ee728f6-21f7-4338-8f01-fc9036ab57ba'
 settings:

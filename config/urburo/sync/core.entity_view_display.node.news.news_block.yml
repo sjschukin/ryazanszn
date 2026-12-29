@@ -1,0 +1,32 @@
+uuid: 1d8c0b86-0156-4301-8939-eea199e95348
+langcode: ru
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.news_block
+    - field.field.node.news.field_image
+    - image.style.rectangle_mini
+    - node.type.news
+  module:
+    - image
+id: node.news.news_block
+targetEntityType: node
+bundle: news
+mode: news_block
+content:
+  field_image:
+    type: image
+    label: hidden
+    settings:
+      image_link: content
+      image_style: rectangle_mini
+      image_loading:
+        attribute: lazy
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  body: true
+  field_image_news: true
+  langcode: true
+  links: true
