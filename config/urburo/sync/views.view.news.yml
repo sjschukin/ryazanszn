@@ -9,6 +9,7 @@ dependencies:
     - field.storage.node.field_image
     - image.style.rectangle_mini
     - node.type.news
+    - system.menu.main
   module:
     - image
     - node
@@ -808,10 +809,10 @@ display:
       display_extenders: {  }
       path: news
       menu:
-        type: none
+        type: normal
         title: Новости
         description: ''
-        weight: -40
+        weight: -48
         expanded: false
         menu_name: main
         parent: ''
