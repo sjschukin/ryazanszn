@@ -1,23 +1,11 @@
 {#
 /**
  * @file
- * Theme override for a field.
+ * Theme override for a field. Ссылка на файл.
  *
  * To override output, copy the "field.html.twig" from the templates directory
  * to your theme's directory and customize it, just like customizing other
  * Drupal templates such as page.html.twig or node.html.twig.
- *
- * Instead of overriding the theming for all fields, you can also just override
- * theming for a subset of fields using
- * @link themeable Theme hook suggestions. @endlink For example,
- * here are some theme hook suggestions that can be used for a field_foo field
- * on an article node type:
- * - field--node--field-foo--article.html.twig
- * - field--node--field-foo.html.twig
- * - field--node--article.html.twig
- * - field--field-foo.html.twig
- * - field--text-with-summary.html.twig
- * - field.html.twig
  *
  * Available variables:
  * - attributes: HTML attributes for the containing element.
@@ -33,14 +21,10 @@
  * - field_type: The type of the field.
  * - label_display: The display settings for the label.
  *
- *
  * @see template_preprocess_field()
  */
 #}
-
-{#
-  Ссылка на файл
-#}
+{% import _self as field %}
 
 {%
   set classes = [
@@ -57,25 +41,33 @@
   ]
 %}
 
+{# Ссылка «Загрузить» на файл. Брать URI из render-элемента значения:
+   для link-форматера URI лежит в item.content['#url'], для «URL to file» — в
+   ['#markup'] (иначе в href попадёт отрендеренная разметка и ссылка будет
+   битой). #}
+{% macro doc_link(item) %}
+  {% set doc_url = item.content['#url'] is defined ? item.content['#url'].toString() : item.content['#markup']|default('') %}
+  {% if doc_url|trim is not empty %}
+    <a href="{{ doc_url|trim }}">
+      <span class="glyphicon glyphicon-cloud-download"></span>
+      Загрузить
+    </a>
+  {% endif %}
+{% endmacro %}
+
 {% if label_hidden %}
   {% if multiple %}
     <div{{ attributes.addClass(classes, 'field--items') }}>
       {% for item in items %}
         <div{{ item.attributes.addClass('field--item') }}>
-          <a href="{{ item.content }}">
-            <span class="glyphicon glyphicon-cloud-download"></span>
-            Загрузить
-          </a>
+          {{ field.doc_link(item) }}
         </div>
       {% endfor %}
     </div>
   {% else %}
     {% for item in items %}
       <div{{ attributes.addClass(classes, 'field--item') }}>
-        <a href="{{ item.content }}">
-            <span class="glyphicon glyphicon-cloud-download"></span>
-            Загрузить
-        </a>
+        {{ field.doc_link(item) }}
       </div>
     {% endfor %}
   {% endif %}
@@ -87,10 +79,7 @@
     {% endif %}
     {% for item in items %}
       <div{{ item.attributes.addClass('field--item') }}>
-        <a href="{{ item.content }}">
-          <span class="glyphicon glyphicon-cloud-download"></span>
-          Загрузить
-        </a>
+        {{ field.doc_link(item) }}
       </div>
     {% endfor %}
     {% if multiple %}

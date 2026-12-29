@@ -22,7 +22,10 @@
   ]
 %}
 {% if content %}
-  <div{{ attributes.addClass(classes) }}>
-    {{ content }}
-  </div>
+  {% set rendered %}{{ content }}{% endset %}
+  {% if rendered|trim is not empty %}
+    <div{{ attributes.addClass(classes) }}>
+      {{ rendered }}
+    </div>
+  {% endif %}
 {% endif %}
