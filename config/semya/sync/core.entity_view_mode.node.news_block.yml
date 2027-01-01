@@ -1,0 +1,11 @@
+uuid: fc74341c-5f2a-4a1e-9cd4-4b736bd5d6dd
+langcode: ru
+status: true
+dependencies:
+  module:
+    - node
+id: node.news_block
+label: 'Блок последних новостей'
+description: 'Компактный вывод новости для блока «Последние новости» (картинка слева, дата и заголовок)'
+targetEntityType: node
+cache: true

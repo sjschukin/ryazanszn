@@ -3,6 +3,7 @@ langcode: ru
 status: true
 dependencies:
   config:
+    - core.entity_view_mode.node.news_block
     - core.entity_view_mode.node.teaser
     - field.storage.node.body
     - field.storage.node.field_image
@@ -85,7 +86,7 @@ display:
           entity_field: created
           plugin_id: field
       pager:
-        type: mini
+        type: full
         options:
           offset: 0
           pagination_heading_level: h4
@@ -95,6 +96,8 @@ display:
           tags:
             next: ››
             previous: ‹‹
+            first: '« Первая'
+            last: 'Последняя »'
           expose:
             items_per_page: false
             items_per_page_label: 'Элементов на страницу'
@@ -103,6 +106,7 @@ display:
             items_per_page_options_all_label: '- Все -'
             offset: false
             offset_label: Пропустить
+          quantity: 9
       exposed_form:
         type: basic
         options:
@@ -122,6 +126,21 @@ display:
         options: {  }
       empty: {  }
       sorts:
+        sticky:
+          id: sticky
+          table: node_field_data
+          field: sticky
+          relationship: none
+          group_type: group
+          admin_label: ''
+          entity_type: node
+          entity_field: sticky
+          plugin_id: standard
+          order: DESC
+          expose:
+            label: ''
+            field_identifier: sticky
+          exposed: false
         created:
           id: created
           table: node_field_data
@@ -184,7 +203,6 @@ display:
           replica: false
           query_tags: {  }
       relationships: {  }
-      css_class: ''
       header: {  }
       footer: {  }
       display_extenders: {  }
@@ -337,7 +355,6 @@ display:
               past_format: '@interval ago'
               granularity: 2
               refresh: 60
-              description: ''
           group_column: value
           group_columns: {  }
           group_rows: true
@@ -415,7 +432,10 @@ display:
           col_md: col-md-6
           col_lg: col-lg-6
       row:
-        type: fields
+        type: 'entity:node'
+        options:
+          relationship: none
+          view_mode: news_block
       defaults:
         title: false
         css_class: false
@@ -452,7 +472,7 @@ display:
           plugin_id: text
           empty: false
           content:
-            value: "<div class=\"row main-container\">\r\n    <div class=\"col-xs-12\">\r\n        <p class=\"text-center text-uppercase\"><a href=\"/news\">Все новости</a></p>\r\n    </div>\r\n</div>"
+            value: "<div class=\"row main-container\">\r\n    <div class=\"col-xs-12\">\r\n        <p class=\"text-center\"><a class=\"btn btn-default\" href=\"/news\" role=\"button\">Все новости »</a></p>\r\n    </div>\r\n</div>"
             format: full_html
           tokenize: false
       display_extenders: {  }
@@ -466,6 +486,30 @@ display:
         - user.permissions
       tags:
         - 'config:field.storage.node.field_image'
+  feed_1:
+    id: feed_1
+    display_title: Feed
+    display_plugin: feed
+    position: 2
+    display_options:
+      pager:
+        type: some
+      style:
+        type: rss
+      row:
+        type: node_rss
+      display_extenders: {  }
+      path: news.xml
+      displays:
+        default: default
+    cache_metadata:
+      max-age: -1
+      contexts:
+        - 'languages:language_content'
+        - 'languages:language_interface'
+        - 'user.node_grants:view'
+        - user.permissions
+      tags: {  }
   page_2:
     id: page_2
     display_title: Новости
@@ -596,7 +640,7 @@ display:
             custom_date_format: ''
             timezone: ''
             tooltip:
-              date_format: long
+              date_format: ''
               custom_date_format: ''
             time_diff:
               enabled: false
@@ -604,7 +648,6 @@ display:
               past_format: '@interval ago'
               granularity: 2
               refresh: 60
-              description: ''
           group_column: value
           group_columns: {  }
           group_rows: true
@@ -627,7 +670,7 @@ display:
           exclude: false
           alter:
             alter_text: false
-            text: ''
+            text: '<img src="{{ field_image__target_id }}" class="img-thumbnail" alt="{{ field_image__title }}" typeof="foaf:Image" width="{{ field_image__width }}" height="{{ field_image__height }}">'
             make_link: false
             path: ''
             absolute: false
@@ -744,38 +787,6 @@ display:
           multi_type: separator
           separator: ', '
           field_api_classes: false
-      sorts:
-        sticky:
-          id: sticky
-          table: node_field_data
-          field: sticky
-          relationship: none
-          group_type: group
-          admin_label: ''
-          entity_type: node
-          entity_field: sticky
-          plugin_id: standard
-          order: DESC
-          expose:
-            label: ''
-            field_identifier: sticky
-          exposed: false
-        created:
-          id: created
-          table: node_field_data
-          field: created
-          relationship: none
-          group_type: group
-          admin_label: ''
-          entity_type: node
-          entity_field: created
-          plugin_id: date
-          order: DESC
-          expose:
-            label: ''
-            field_identifier: created
-          exposed: false
-          granularity: second
       style:
         type: default
         options:
@@ -783,18 +794,15 @@ display:
           row_class: 'content clearfix'
           default_row_class: false
       row:
-        type: fields
+        type: 'entity:node'
         options:
-          default_field_elements: true
-          inline: {  }
-          separator: ''
-          hide_empty: false
+          relationship: none
+          view_mode: teaser
       defaults:
-        css_class: true
         style: false
         row: false
         fields: false
-        sorts: false
+        sorts: true
       display_description: ''
       display_extenders: {  }
       path: news
@@ -802,7 +810,7 @@ display:
         type: none
         title: Новости
         description: ''
-        weight: -47
+        weight: -40
         expanded: false
         menu_name: main
         parent: ''

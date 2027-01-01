@@ -1,4 +1,4 @@
-uuid: null
+uuid: 58bc9661-e342-4e85-9a13-b1529b2e091d
 langcode: ru
 status: true
 dependencies:
@@ -8,6 +8,4 @@ dependencies:
 name: 'Webform (Default) - DO NOT EDIT'
 format: webform_default
 weight: 100
-roles:
-  - authenticated
 filters: {  }

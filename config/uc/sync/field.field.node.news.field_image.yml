@@ -1,4 +1,4 @@
-uuid: 078dc834-2a15-49c7-bee1-c8af99a85828
+uuid: b51b5680-617a-49dd-924c-52ceb582fac7
 langcode: ru
 status: true
 dependencies:
@@ -14,7 +14,7 @@ bundle: news
 label: 'Изображение анонса'
 description: ''
 required: false
-translatable: false
+translatable: true
 default_value: {  }
 default_value_callback: ''
 settings:

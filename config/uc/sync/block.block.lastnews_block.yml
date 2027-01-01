@@ -1,4 +1,4 @@
-uuid: 04c8b92a-5b12-4fb0-bbf8-bbcdaf50e1d9
+uuid: fe426c09-2dc7-44a5-8b95-4cc73888e661
 langcode: ru
 status: true
 dependencies:
@@ -26,4 +26,5 @@ visibility:
   request_path:
     id: request_path
     negate: false
+    context_mapping: {  }
     pages: '<front>'
