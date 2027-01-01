@@ -278,8 +278,8 @@ display:
           total_pages: null
           id: 0
           tags:
-            next: 'Следующий ›'
-            previous: '‹ Предыдущий'
+            next: 'Следующая ›'
+            previous: '‹ Предыдущая'
           expose:
             items_per_page: false
             items_per_page_label: 'Элементов на страницу'
