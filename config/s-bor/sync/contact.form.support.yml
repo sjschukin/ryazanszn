@@ -1,0 +1,21 @@
+uuid: 16ec62d8-a84e-4b8c-b7d5-3daea930e12c
+langcode: ru
+status: true
+dependencies:
+  module:
+    - contact_storage
+third_party_settings:
+  contact_storage:
+    submit_text: 'Отправить сообщение'
+    show_preview: false
+    disabled_form_message: 'Эта контактная форма отключена.'
+    maximum_submissions_user: 0
+    page_autoreply_format: plain_text
+id: support
+label: 'Техническая поддержка'
+recipients:
+  - s.j.schukin@yandex.ru
+reply: ''
+weight: 0
+message: 'Спасибо за обращение. Ваше сообщение отправлено.'
+redirect: /contacts

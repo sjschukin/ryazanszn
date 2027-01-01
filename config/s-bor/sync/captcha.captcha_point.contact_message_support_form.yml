@@ -1,0 +1,7 @@
+uuid: 865eb0f7-5c6a-4f09-ac8f-841b6ffbd64d
+langcode: ru
+status: true
+dependencies: {  }
+formId: contact_message_support_form
+captchaType: recaptcha_v3/user_send_form
+label: support
