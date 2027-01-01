@@ -1,0 +1,26 @@
+uuid: 2ab39733-8efa-4c23-b937-e2d148c55f96
+langcode: ru
+status: true
+dependencies:
+  enforced:
+    module:
+      - webform
+_core:
+  default_config_hash: pZJnuQkh9afNML5IcMuKTUC__vmHMFn66Qr5IWtedZ4
+id: months
+label: Месяцы
+category: 'Дата и время'
+likert: false
+options: |
+  January: Январь
+  February: Февраль
+  March: Март
+  April: Апрель
+  May: Май
+  June: Июнь
+  July: Июль
+  August: Август
+  September: Сентябрь
+  October: Октябрь
+  November: Ноябрь
+  December: Декабрь

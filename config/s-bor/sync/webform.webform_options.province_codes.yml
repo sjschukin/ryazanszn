@@ -1,0 +1,27 @@
+uuid: 25753ef2-911e-43cf-8d2a-da5c5dc58fcd
+langcode: ru
+status: true
+dependencies:
+  enforced:
+    module:
+      - webform
+_core:
+  default_config_hash: cR3A6XXinVGC9g5vLS-vVvTC2ppZXRNXLPWA8xBUMew
+id: province_codes
+label: 'Коды провинций'
+category: Географический
+likert: false
+options: |
+  AB: Альберта
+  BC: 'Британская Колумбия'
+  MB: Манитоба
+  NB: 'Нью-Брансуик'
+  NL: 'Ньюфаундленд и Лабрадор'
+  NS: 'Новая Шотландия'
+  NT: 'Северо-Западные территории'
+  NU: Нунавут
+  'ON': Онтарио
+  PE: 'Остров Принца Эдуарда'
+  QC: Квебек
+  SK: Саскачеван
+  YT: Юкон
