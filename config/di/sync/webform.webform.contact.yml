@@ -10,14 +10,14 @@ _core:
 weight: 0
 open: null
 close: null
-uid: null
+uid: 1
 template: false
 archive: false
 id: contact
-title: Контакт
-description: 'Основная веб-форма для связи по электронной почте.'
+title: 'Обратная связь'
+description: '<p>Основная веб-форма для связи по электронной почте.</p>'
 categories: {  }
-elements: |
+elements: |-
   name:
     '#title': 'Ваше имя'
     '#type': textfield
@@ -38,6 +38,12 @@ elements: |
     '#type': textarea
     '#required': true
     '#test': 'Пожалуйста, игнорируйте это письмо.'
+  soglasie_na_obrabotku_personalnyh_dannyh:
+    '#type': checkbox
+    '#title': 'Согласие на обработку персональных данных'
+    '#description': '<p>В соответствии со ст. 9 <a href="https://docs.cntd.ru/document/901990046" target="_blank">Федерального закона от 27.07.2006г. №152-ФЗ «О защите персональных данных»</a> даю согласие на обработку своих персональных данных</p>'
+    '#required': true
+    '#required_error': 'Отметьте это поле, если хотите продолжить'
   actions:
     '#type': webform_actions
     '#title': 'Кнопка(и) отправки'
@@ -83,6 +89,7 @@ settings:
   form_access_denied_message: ''
   form_access_denied_attributes: {  }
   form_file_limit: ''
+  form_file_limit_message: ''
   form_attributes: {  }
   form_method: ''
   form_action: ''
